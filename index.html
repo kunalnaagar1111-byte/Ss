@@ -47,19 +47,19 @@ const CONFIG={
   letter:"Saniya,\n\nPata nahi kab tum meri aadat se meri zaroorat ban gayi. Tumse baat ho jaye to poora din achha lagta hai, aur tum hans do to saari thakan utar jaati hai.\n\nMain har din perfect hone ka vaada nahi kar sakta. Par ye vaada hai ki khushi mein tumhare saath hasunga, aur mushkil mein tumhara haath nahi chhodunga.\n\nMeri har nayi yaad mein mujhe tum chahiye.\n\nSirf tumhara",
   question:"Will you be my soulmate?",
   song:"song.mp3", // put song.mp3 next to this page; if missing, the built-in soft tune plays
-  photos:[ // first one is the centrepiece. put photo1.png ... photo12.png next to this page; a missing one shows a placeholder
+  photos:[ // first one is the centrepiece. put photo1.jpg, Photo2.jpg ... Photo12.jpg next to this page; a missing one shows a placeholder
     {src:"photo1.jpg",caption:"Your smile: meri sabse favourite jagah. Tum muskurati ho aur mera sab theek ho jaata hai."},
-    {src:"photo2.jpg",caption:"First meet: us din bas mulaqat hui thi, mujhe kya pata tha ki meri kahani shuru ho rahi hai."},
-    {src:"photo3.jpg",caption:"First hug: ek pal ke liye duniya chup ho gayi, aur mujhe ghar jaisa laga."},
-    {src:"photo4.jpg",caption:"First kiss: dil tez, waqt dheema. Wo pal aaj bhi yaad aaye to muskura deta hoon."},
-    {src:"photo5.jpg",caption:"Hamari chhoti chhoti baatein, jo meri sabse badi khushi hain."},
-    {src:"photo6.jpg",caption:"Tumhari aankhein: jinme main baar baar kho jaata hoon."},
-    {src:"photo7.jpg",caption:"Hamari pehli selfie, thodi tedhi, poori pyaari."},
-    {src:"photo8.jpg",caption:"Tumhara gussa bhi cute lagta hai, bas tumhe batata nahi."},
-    {src:"photo9.jpg",caption:"Wo din jab bina wajah hum bahut hanse the."},
-    {src:"photo10.jpg",caption:"Tum saath ho to aam sa din bhi khaas ho jaata hai."},
-    {src:"photo11.jpg",caption:"Har photo mein meri favourite cheez ek hi hai: tum."},
-    {src:"photo12.jpg",caption:"Aur abhi to bahut si yaadein banana baaki hai."}
+    {src:"Photo2.jpg",caption:"First meet: us din bas mulaqat hui thi, mujhe kya pata tha ki meri kahani shuru ho rahi hai."},
+    {src:"Photo3.jpg",caption:"First hug: ek pal ke liye duniya chup ho gayi, aur mujhe ghar jaisa laga."},
+    {src:"Photo4.jpg",caption:"First kiss: dil tez, waqt dheema. Wo pal aaj bhi yaad aaye to muskura deta hoon."},
+    {src:"Photo5.jpg",caption:"Hamari chhoti chhoti baatein, jo meri sabse badi khushi hain."},
+    {src:"Photo6.jpg",caption:"Tumhari aankhein: jinme main baar baar kho jaata hoon."},
+    {src:"Photo7.jpg",caption:"Hamari pehli selfie, thodi tedhi, poori pyaari."},
+    {src:"Photo8.jpg",caption:"Tumhara gussa bhi cute lagta hai, bas tumhe batata nahi."},
+    {src:"Photo9.jpg",caption:"Wo din jab bina wajah hum bahut hanse the."},
+    {src:"Photo10.jpg",caption:"Tum saath ho to aam sa din bhi khaas ho jaata hai."},
+    {src:"Photo11.jpg",caption:"Har photo mein meri favourite cheez ek hi hai: tum."},
+    {src:"Photo12.jpg",caption:"Aur abhi to bahut si yaadein banana baaki hai."}
   ]
 };
 // ======================
@@ -105,7 +105,9 @@ function photoTex(i){
   const t=tex(600,800,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,"#c2486b");gr.addColorStop(.55,"#6d1734");gr.addColorStop(1,"#3a1248");g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle="#fff";g.textAlign="center";g.font="600 200px Georgia";g.fillText("♥",w/2,420);g.font="44px Georgia";g.fillText("Photo "+(i+1),w/2,540)});
   const soft=()=>{};const unused=()=>{const c=t.image,g=c.getContext("2d");g.save();g.globalCompositeOperation="destination-in";g.filter="blur(14px)";g.beginPath();g.roundRect?g.roundRect(24,24,552,752,48):g.rect(24,24,552,752);g.fill();g.restore()};
   if(p.src){const im=new Image();im.onload=()=>{try{const q=document.createElement("canvas").getContext("2d");q.drawImage(im,0,0,1,1);q.getImageData(0,0,1,1)}catch(e){return} // opened from disk: browser blocks it
-    const c=t.image,g=c.getContext("2d"),s=Math.max(600/im.width,800/im.height);g.drawImage(im,(600-im.width*s)/2,(800-im.height*s)/2,im.width*s,im.height*s);soft();t.needsUpdate=true};im.src=p.src}else soft();
+    const c=t.image,g=c.getContext("2d"),s=Math.max(600/im.width,800/im.height);g.drawImage(im,(600-im.width*s)/2,(800-im.height*s)/2,im.width*s,im.height*s);soft();t.needsUpdate=true};const b=p.src.replace(/\.jpg$/,"").toLowerCase(),B="P"+b.slice(1);
+    const names=[p.src];for(const n of [b,B])for(const x of [".png",".jpg",".jpeg",".PNG",".JPG",".JPEG",".webp",".png.jpg",".jpg.jpg"])names.push(n+x);
+    let k=0;im.onerror=()=>{if(++k<names.length)im.src=names[k]};im.src=names[0]}else soft();
   return t}
 function frame(i,x,y,z,ry,s){
   const g=new T.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
